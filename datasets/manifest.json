@@ -1,0 +1,101 @@
+{
+  "total_parquet_rows": 101896,
+  "datasets": [
+    {
+      "file": "matrixbench_synthetic_public_v2.parquet",
+      "rows": 8000,
+      "columns": 15,
+      "size_kb": 1319.0,
+      "sha256_16": "a7f2ff03da1426c8",
+      "description": "Hardened anti-overfitting synthetic matrix (4 tracks x train/public_dev/ood_stress; 0 sealed rows)"
+    },
+    {
+      "file": "matrixbench_perturbation_twins_v2.parquet",
+      "rows": 160,
+      "columns": 15,
+      "size_kb": 25.6,
+      "sha256_16": "8401cba111609720",
+      "description": "Matched 8-operator perturbation invariance twins (clean to Unicode obfuscation)"
+    },
+    {
+      "file": "matrixbench_er_scale_50k_v2.parquet",
+      "rows": 50000,
+      "columns": 9,
+      "size_kb": 1167.8,
+      "sha256_16": "03e48b05d25ba276",
+      "description": "50,000-entity adversarial resolution graph (250 commercial hubs, 600 phoenix rings, 1,200 typo pairs)"
+    },
+    {
+      "file": "mined_public_dot_epa_clauses.parquet",
+      "rows": 3036,
+      "columns": 12,
+      "size_kb": 191.1,
+      "sha256_16": "5adc42bd6a268fc0",
+      "description": "Real public specification clauses mined from 61 Federal/State DOT and EPA PDFs (agency emails redacted)"
+    },
+    {
+      "file": "multimodal_cad_dxf_svg_2000.parquet",
+      "rows": 2000,
+      "columns": 26,
+      "size_kb": 36.7,
+      "sha256_16": "44f3444da0cef056",
+      "description": "Parametric CAD DXF, SVG, and bill-of-materials engineering contradiction packets across 10 domains"
+    },
+    {
+      "file": "cognitive_procedures_supervisors_12000.parquet",
+      "rows": 12000,
+      "columns": 12,
+      "size_kb": 139.0,
+      "sha256_16": "aa68fa6e6a253c70",
+      "description": "Structured operating procedure DAGs, blocking checklists, diagnostic questions, and 6-supervisor adjudications"
+    },
+    {
+      "file": "engineering_details_6000.parquet",
+      "rows": 6000,
+      "columns": 17,
+      "size_kb": 76.5,
+      "sha256_16": "36a823d66b39042d",
+      "description": "Parametric structural, mechanical, electrical, and civil engineering detail records"
+    },
+    {
+      "file": "engineering_materials_6000.parquet",
+      "rows": 6000,
+      "columns": 17,
+      "size_kb": 108.5,
+      "sha256_16": "57236864b0e6271d",
+      "description": "Material specification, unit tolerance, and certification requirement records"
+    },
+    {
+      "file": "engineering_tests_6000.parquet",
+      "rows": 6000,
+      "columns": 16,
+      "size_kb": 77.4,
+      "sha256_16": "806dce9cc701c994",
+      "description": "Inspection, laboratory, and acceptance test procedures with exact pass/fail thresholds"
+    },
+    {
+      "file": "engineering_cross_linked_7000.parquet",
+      "rows": 7000,
+      "columns": 13,
+      "size_kb": 288.0,
+      "sha256_16": "914cbf2d49bd133b",
+      "description": "Cross-linked detail, material, and test audit preference pairs"
+    },
+    {
+      "file": "multi_role_field_scenarios_1200.parquet",
+      "rows": 1200,
+      "columns": 12,
+      "size_kb": 64.0,
+      "sha256_16": "de7cda1513328ca4",
+      "description": "Multi-role operational handoff scenarios spanning 10 roles and 12 safety checks"
+    },
+    {
+      "file": "unseen_5vertical_500_packets.parquet",
+      "rows": 500,
+      "columns": 8,
+      "size_kb": 19.8,
+      "sha256_16": "75385295110a12d5",
+      "description": "Unseen five-industry engineering evaluation packets for zero-shot generalization testing"
+    }
+  ]
+}
