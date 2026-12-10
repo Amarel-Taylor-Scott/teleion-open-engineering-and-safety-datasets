@@ -76,7 +76,7 @@
     .tag { display: inline-block; font-family: var(--mono); font-size: 0.7rem; font-weight: 600; padding: 2px 7px; border-radius: 4px; margin-top: 4px; }
     .tag-pass { background: var(--pass-bg); color: var(--pass-ink); }
     .tag-neutral { background: var(--subtle); color: var(--ink); border: 1px solid var(--border); }
-    pre.code-block { margin: 12px 0 0; padding: 14px 16px; background: var(--ink); color: #F4F4F5; border-radius: 7px; overflow-x: auto; font-family: var(--mono); font-size: 0.8rem; line-height: 1.55; }
+    pre.code-block { margin: 12px 0 0; padding: 14px 16px; background: var(--ink); color: #F4F4F5; border-radius: 7px; overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; font-family: var(--mono); font-size: 0.8rem; line-height: 1.55; }
     .copy-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
     .site-footer { border-top: 1px solid var(--border); background: var(--surface); padding: 24px; font-size: 0.84rem; color: var(--muted); }
     .footer-inner { max-width: 1180px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; }
@@ -358,7 +358,15 @@
       <pre class="code-block" id="duckdb-code">git clone https://github.com/Amarel-Taylor-Scott/teleion-open-engineering-and-safety-datasets.git
 cd teleion-open-engineering-and-safety-datasets
 python3 scripts/verify_datasets.py
-python3 -c "import duckdb; print(duckdb.sql("SELECT split, track_id, COUNT(*) FROM read_parquet('datasets/matrixbench_synthetic_public_v2.parquet') GROUP BY 1,2 ORDER BY 1,2").fetchall())"</pre>
+python3 - &lt;&lt;'PY'
+import duckdb
+rows = duckdb.sql("""
+  SELECT split, track_id, COUNT(*)
+  FROM read_parquet('datasets/matrixbench_synthetic_public_v2.parquet')
+  GROUP BY 1, 2 ORDER BY 1, 2
+""").fetchall()
+print(rows)
+PY</pre>
     </section>
 
     <section id="receipts" class="panel">
@@ -429,7 +437,7 @@ python3 -c "import duckdb; print(duckdb.sql("SELECT split, track_id, COUNT(*) FR
         <a href="https://amarel-taylor-scott.github.io/">PI Portfolio Hub</a>
         <a href="https://amarel-taylor-scott.github.io/matrixbench-5axis-harbor/">MatrixBench Portal</a>
         <a href="https://app.teleionlabs.com/matrixbench">Live Explorer</a>
-        <a href="https://evals.tayloramarel.com/jev/correction-2026-10-18.pdf">Correction Policy</a>
+        <a href="https://www.kaggle.com/datasets/taylorsamarel/fieldops-matrixbench-v2-open-datasets">Kaggle Dataset</a>
       </div>
     </div>
   </footer>

@@ -63,5 +63,6 @@ python3 scripts/verify_datasets.py
 - **SQL entity-resolution engine:** [TaylorAmarelTech/bq-entity-resolution](https://github.com/TaylorAmarelTech/bq-entity-resolution)
 - **Teleion Labs Meta AI Developer Hackathon (#4607):** [Cerebral Valley Gallery](https://cerebralvalley.ai/e/meta-ai-developer-hackathon/hackathon/gallery?q=teleion&project=4607) and [ta-amps/teleionlabs-teleion-fabric](https://github.com/ta-amps/teleionlabs-teleion-fabric)
 - **Hermes Agent Hackathon submissions:** [aidonerightcorp/continuum](https://github.com/aidonerightcorp/continuum) and [aidonerightcorp/omni-fabric-runtime](https://github.com/aidonerightcorp/omni-fabric-runtime)
-- **Permanent public self-audit policy:** [https://evals.tayloramarel.com/jev/correction-2026-10-18.pdf](https://evals.tayloramarel.com/jev/correction-2026-10-18.pdf)
-- **Contact:** Taylor Amarel (`amarel.taylor.s@gmail.com`)
+- **Live Kaggle Dataset Mirror:** [https://www.kaggle.com/datasets/taylorsamarel/fieldops-matrixbench-v2-open-datasets](https://www.kaggle.com/datasets/taylorsamarel/fieldops-matrixbench-v2-open-datasets)
+- **Custom Domain Benchmarks Portal:** [https://benchmarks.teleionlabs.com/](https://benchmarks.teleionlabs.com/)
+- **Contact:** Taylor Amarel (`taylor@teleionlabs.com` · `amarel.taylor.s@gmail.com`)
