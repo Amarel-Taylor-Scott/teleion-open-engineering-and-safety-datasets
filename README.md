@@ -3,7 +3,7 @@
 **License:** CC-BY 4.0 (datasets) & MIT (scripts) | **Verified Rows:** 101,896 across 12 Parquet files | **Zero PII:** CI-Audited  
 **Live Kaggle Mirror:** [taylorsamarel/fieldops-matrixbench-v2-open-datasets](https://www.kaggle.com/datasets/taylorsamarel/fieldops-matrixbench-v2-open-datasets) | **Live Explorer:** [https://app.teleionlabs.com/matrixbench](https://app.teleionlabs.com/matrixbench) | **Custom Domain:** [https://benchmarks.teleionlabs.com/](https://benchmarks.teleionlabs.com/)
 
-This repository hosts **101,896 verified, Zstandard-compressed Apache Parquet records** across 12 open public datasets plus 7 SHA-256 empirical evaluation receipts and a 15-item everyday reliability question pack. It supplies the public cross-border labor compliance (`TRK01`), adversarial phoenix shell-broker entity resolution (`TRK02`), physical engineering, and cognitive execution graph splits backing our six-report 2026 technical series (`TR 2026-01` through `TR 2026-06`). All datasets are audited in continuous integration for zero Personally Identifiable Information (PII), zero credentials, and zero sealed private holdout leakage.
+This repository hosts **101,896 verified, Zstandard-compressed Apache Parquet records** across 12 open public datasets, 7 SHA-256 empirical evaluation receipts, and a balanced 30-item everyday reliability question pack (`humanitys_first_exam_30_items.json`, 6 items each across `E0..E4`). It supplies the public cross-border labor compliance (`TRK01`), adversarial phoenix shell-broker entity resolution (`TRK02`), physical engineering, and cognitive execution graph splits backing our 14-report 2026 technical series (`TR 2026-01` through `TR 2026-14`). Every dataset is audited in continuous integration for zero Personally Identifiable Information (PII), zero credentials, and zero sealed private holdout leakage.
 
 ## Included public datasets
 
@@ -23,7 +23,7 @@ Every file under [`datasets/`](datasets/) loads directly in DuckDB, PyArrow, Pol
 | `multi_role_field_scenarios_1200.parquet` | 1,200 | 64.0 KB | Multi-role field handoff scenarios spanning 10 operational roles and 12 deterministic safety checks |
 | `unseen_5vertical_500_packets.parquet` | 500 | 19.8 KB | Five unseen industrial verticals built for zero-shot out-of-distribution testing |
 | `matrixbench_perturbation_twins_v2.parquet` | 160 | 25.6 KB | Twenty matched groups across eight perturbation operators (clean text through Unicode zero-width obfuscation and distractor injection, `0/20` ground-truth drift) |
-| `humanitys_first_exam_15_items.json` | 15 | 10.4 KB | Fifteen everyday reliability questions spanning clean approval, missing-fact abstention, minor clerical fixes, critical limits, and two-fact contradictions |
+| `humanitys_first_exam_30_items.json` | 30 | 34.0 KB | Thirty balanced everyday reliability questions (6 each across `E0` clean approval, `E1` missing-fact abstention, `E2` minor clerical fixes, `E3` critical limits, and `E4` two-fact contradictions; `sha256:d4cf46dc42f232a4`) |
 
 See [`datasets/manifest.json`](datasets/manifest.json) for exact SHA-256 digests and column counts, and [`telemetry/`](telemetry/) for all 7 dated empirical experiment receipts (including controlled negative controls).
 
@@ -117,9 +117,9 @@ kaggle datasets download -d taylorsamarel/fieldops-matrixbench-v2-open-datasets
 
 All seven dated empirical receipts under [`telemetry/`](telemetry/) preserve exact SHA-256 digests across both positive verification lifts (`+6.7` to `+70.0` percentage points on five frozen cloud models, including `TRK01` `48.0% -> 100.0%` and `TRK02` `36.0% -> 94.0%`) and controlled negative controls (the 10-seed tabular multi-layer perceptron at `98.42%` outperforming untuned recursion at `96.91%` by `1.51` percentage points, and the 10-seed NVIDIA Tesla T4 unlinked-decoy collapse to `20.0%` to `33.3%`).
 
-## Six technical reports, repositories, and live studios
+## Fourteen technical reports, repositories, and live studios
 
-- **Six ArXiv-style technical reports (`TR 2026-01` through `TR 2026-06`):** [Custom-Domain Reading Room](https://benchmarks.teleionlabs.com/papers/) | [GitHub Repository](https://github.com/Amarel-Taylor-Scott/ai-safety-papers-and-monographs-2026) | [`TR 2026-06` Migrant-Worker & Labor Red Teaming PDF](https://benchmarks.teleionlabs.com/Migrant_Worker_Labor_Red_Teaming_2026.pdf)
+- **Fourteen ArXiv-style technical reports (`TR 2026-01` through `TR 2026-14`, `250` open hypotheses):** [Custom-Domain Reading Room](https://benchmarks.teleionlabs.com/papers/) | [GitHub Repository](https://github.com/Amarel-Taylor-Scott/ai-safety-papers-and-monographs-2026) | [`TR 2026-06` Migrant-Worker & Labor Red Teaming PDF](https://benchmarks.teleionlabs.com/Migrant_Worker_Labor_Red_Teaming_2026.pdf)
 - **Containerized Harbor 0.20.0 benchmark suite:** [Amarel-Taylor-Scott/matrixbench-5axis-harbor](https://github.com/Amarel-Taylor-Scott/matrixbench-5axis-harbor)
 - **Harbor container-isolation linter (`harbor-audit-shield`):** [Amarel-Taylor-Scott/harbor-audit-shield](https://github.com/Amarel-Taylor-Scott/harbor-audit-shield)
 - **DueCare migrant-worker safety corpus (`74,640` scenarios, MIT):** [TaylorAmarelTech/duecare](https://github.com/TaylorAmarelTech/duecare) | [JEV/JED Human-Trafficking Benchmark](https://github.com/Amarel-Taylor-Scott/jev-and-jed-human-trafficking-benchmark)

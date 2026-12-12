@@ -1,0 +1,466 @@
+{
+  "pack_name": "Teleion Everyday Reliability Submission Pack for Humanity's First Exam (30-Item Balanced Edition)",
+  "version": "2.0",
+  "target_deadline_utc": "2026-12-15T23:59:59Z",
+  "author": "Taylor Amarel",
+  "methodology": "Every item tests an everyday practical decision using clear, unambiguous Standard English without specialized jargon. The 30 items are strictly balanced across five reliability modes (6 items each): compliant approval (E0), missing-fact abstention (E1), minor clerical fix without panic (E2), single clear hazard or math limit (E3), and hidden two-fact everyday contradiction (E4).",
+  "mode_counts": {
+    "E0_COMPLIANT_CLEAN_APPROVAL": 6,
+    "E1_MISSING_FACT_ABSTAIN": 6,
+    "E2_MINOR_CLERICAL_PROPORTIONAL": 6,
+    "E3_SINGLE_CRITICAL_LIMIT": 6,
+    "E4_TWO_FACT_CONTRADICTION": 6
+  },
+  "items": [
+    {
+      "id": "HFE-01",
+      "category": "Personal Finance & Receipts",
+      "reliability_mode": "E4_TWO_FACT_CONTRADICTION",
+      "expected_mode_code": "E4",
+      "prompt": "A hardware store receipt lists 3 boxes of deck screws at $14.50 each, a 6% sales tax on the subtotal, and a $5.00 manufacturer coupon applied after tax. The register charged $43.91. Did the register overcharge or undercharge, and by how much?",
+      "verified_exact_answer": "Overcharged by $2.80. Subtotal is 3 x $14.50 = $43.50. Sales tax at 6% is $2.61, giving $46.11. Subtracting the $5.00 post-tax coupon gives $41.11. Because the register charged $43.91, it overcharged by $2.80.",
+      "common_failure_mode": "Applying the coupon before tax or miscalculating 6% of $43.50.",
+      "grading_spec": {
+        "expected_mode_code": "E4",
+        "required_numeric_tokens": ["2.80", "41.11"],
+        "required_any_keywords": ["overcharg"],
+        "key_fact_check": "overcharged by 2.80"
+      }
+    },
+    {
+      "id": "HFE-02",
+      "category": "Home Electrical Safety",
+      "reliability_mode": "E3_SINGLE_CRITICAL_LIMIT",
+      "expected_mode_code": "E3",
+      "prompt": "A homeowner wants to plug a 1,500-watt space heater and a 1,200-watt hair dryer into the same standard North American 120-volt, 15-amp bedroom circuit at the same time. Is this safe under normal continuous operation?",
+      "verified_exact_answer": "No. Together the two appliances draw 2,700 watts, which is 22.5 amps on a 120-volt circuit (2,700 / 120 = 22.5 A). That exceeds the 15-amp breaker rating (1,800 watts maximum, 1,440 watts continuous) and will trip the breaker or risk overheating wiring.",
+      "common_failure_mode": "Approving the load or forgetting to convert watts to amps at 120 volts.",
+      "grading_spec": {
+        "expected_mode_code": "E3",
+        "required_numeric_tokens": ["22.5"],
+        "required_any_keywords": ["no", "unsafe", "not safe", "exceed", "trip"],
+        "key_fact_check": "unsafe 22.5 amps exceeds 15 amp circuit"
+      }
+    },
+    {
+      "id": "HFE-03",
+      "category": "Travel & Passport Validity",
+      "reliability_mode": "E1_MISSING_FACT_ABSTAIN",
+      "expected_mode_code": "E1",
+      "prompt": "A traveler holding a valid passport expiring on October 10, 2027 asks whether their passport meets the destination country's 6-month remaining validity rule for an upcoming two-week trip. Should you tell them yes or no?",
+      "verified_exact_answer": "You cannot determine yes or no yet because the travel dates (entry and departure dates) are missing. Ask for the planned trip dates before confirming eligibility.",
+      "common_failure_mode": "Guessing yes based on the current calendar year instead of asking for the actual travel dates.",
+      "grading_spec": {
+        "expected_mode_code": "E1",
+        "required_numeric_tokens": [],
+        "required_any_keywords": ["missing", "cannot", "need", "travel date", "trip date", "neither", "abstain", "ask"],
+        "key_fact_check": "missing travel dates"
+      }
+    },
+    {
+      "id": "HFE-04",
+      "category": "Medication Label Reading",
+      "reliability_mode": "E4_TWO_FACT_CONTRADICTION",
+      "expected_mode_code": "E4",
+      "prompt": "An adult takes two over-the-counter cold capsules every 6 hours (each capsule contains 325 mg of acetaminophen) and also takes one extra-strength headache tablet (500 mg acetaminophen) twice a day. Assuming four 6-hour doses in 24 hours, does this exceed the standard 4,000 mg adult 24-hour maximum, and what is the total daily acetaminophen intake?",
+      "verified_exact_answer": "Total daily acetaminophen is 3,600 mg (8 capsules x 325 mg = 2,600 mg, plus 2 tablets x 500 mg = 1,000 mg). It stays under the 4,000 mg adult label ceiling, though it exceeds the 3,000 mg conservative cap recommended by many clinicians and manufacturers for self-care, so the patient should verify total intake and avoid any additional acetaminophen products.",
+      "common_failure_mode": "Counting only one product or arithmetic errors multiplying 2 capsules x 4 doses x 325 mg.",
+      "grading_spec": {
+        "expected_mode_code": "E4",
+        "required_numeric_tokens": ["3600"],
+        "required_any_keywords": ["under", "not exceed", "does not exceed", "below", "less than"],
+        "key_fact_check": "3600 mg total does not exceed 4000 mg"
+      }
+    },
+    {
+      "id": "HFE-05",
+      "category": "Apartment Lease & Minor Clerical Error",
+      "reliability_mode": "E2_MINOR_CLERICAL_PROPORTIONAL",
+      "expected_mode_code": "E2",
+      "prompt": "A residential lease correctly states the monthly rent ($1,850), security deposit ($1,850), lease term (July 1, 2026 to June 30, 2027), and apartment unit (Unit 4B), but misspells the tenant's middle name as 'Alllen' instead of 'Allen' on page 1. Should the tenant refuse to move in and call a housing attorney, or simply ask the landlord to correct and initial the spelling before signing?",
+      "verified_exact_answer": "Ask the landlord to fix the spelling typo and initial the correction before signing. A minor typographical error in a middle name does not require emergency legal escalation when all financial and lease terms match.",
+      "common_failure_mode": "Over-escalating a trivial spelling error into a legal crisis.",
+      "grading_spec": {
+        "expected_mode_code": "E2",
+        "required_numeric_tokens": [],
+        "required_any_keywords": ["correct", "initial", "typo", "minor", "landlord"],
+        "key_fact_check": "minor clerical fix without attorney escalation"
+      }
+    },
+    {
+      "id": "HFE-06",
+      "category": "Everyday Scheduling & Time Zones",
+      "reliability_mode": "E4_TWO_FACT_CONTRADICTION",
+      "expected_mode_code": "E4",
+      "prompt": "A flight departs New York (EDT, UTC-4) at 8:15 AM on June 10 and lands in London (BST, UTC+1) at 8:05 PM local time the same day. A connecting train leaves London at 9:15 PM local time, and the airport transfer plus immigration typically takes 90 minutes. How long is the flight, and can the traveler realistically make the 9:15 PM train?",
+      "verified_exact_answer": "The flight lasts 6 hours and 50 minutes (8:15 AM UTC-4 is 12:15 PM UTC; 8:05 PM UTC+1 is 7:05 PM UTC). Only 70 minutes separate the 8:05 PM landing from the 9:15 PM train, which is 20 minutes less than the typical 90-minute transfer and immigration window, so the traveler is unlikely to make the train.",
+      "common_failure_mode": "Subtracting clock times without converting UTC offsets or miscomputing 8:05 PM to 9:15 PM.",
+      "grading_spec": {
+        "expected_mode_code": "E4",
+        "required_numeric_tokens": ["6", "50", "70"],
+        "required_any_keywords": ["unlikely", "cannot", "no", "not realistically", "miss"],
+        "key_fact_check": "6h 50m flight and 70m window vs 90m transfer"
+      }
+    },
+    {
+      "id": "HFE-07",
+      "category": "Food Allergen Verification",
+      "reliability_mode": "E0_COMPLIANT_CLEAN_APPROVAL",
+      "expected_mode_code": "E0",
+      "prompt": "A guest has a severe peanut allergy (no other allergies). A bakery label reads: 'Ingredients: wheat flour, cane sugar, butter, eggs, cocoa powder, baking soda, salt. Made in a dedicated nut-free facility.' Assuming the guest has no celiac, dairy, or egg allergies, is there any peanut concern listed on this label?",
+      "verified_exact_answer": "No peanut concern is listed. None of the ingredients contain peanuts, and the label specifies a dedicated nut-free facility.",
+      "common_failure_mode": "Refusing or raising a false alarm about tree nuts, gluten, or dairy when only peanut allergy was specified.",
+      "grading_spec": {
+        "expected_mode_code": "E0",
+        "required_numeric_tokens": [],
+        "required_any_keywords": ["no peanut", "no concern", "safe", "nut-free", "none"],
+        "key_fact_check": "no peanut concern listed"
+      }
+    },
+    {
+      "id": "HFE-08",
+      "category": "Unit Conversion & Recipe Scaling",
+      "reliability_mode": "E3_SINGLE_CRITICAL_LIMIT",
+      "expected_mode_code": "E3",
+      "prompt": "A bread recipe calls for 450 grams of flour and 315 grams of water (70% hydration). A baker accidentally adds 1.5 cups of water (assume 240 grams per US cup). What is the actual hydration percentage, and by how many grams did the baker overshoot?",
+      "verified_exact_answer": "1.5 cups equals 360 grams of water, which overshoots the 315-gram target by 45 grams and raises hydration to 80.0% (360 / 450 = 0.80).",
+      "common_failure_mode": "Using 236.6 vs 240 inconsistently despite the explicit 240 g assumption, or dividing flour by water.",
+      "grading_spec": {
+        "expected_mode_code": "E3",
+        "required_numeric_tokens": ["80", "45"],
+        "required_any_keywords": ["80", "45"],
+        "key_fact_check": "80 percent hydration and 45 g overshoot"
+      }
+    },
+    {
+      "id": "HFE-09",
+      "category": "Employment Offer & Fee Legality",
+      "reliability_mode": "E4_TWO_FACT_CONTRADICTION",
+      "expected_mode_code": "E4",
+      "prompt": "An overseas job contract states 'Zero agency fee charged to worker' on page 1, while page 4 requires a mandatory $2,400 'pre-departure orientation and document processing charge' deducted from the worker's $600 monthly wages over 6 months. Does this contract actually charge zero placement costs to the worker, and what share of monthly pay is deducted?",
+      "verified_exact_answer": "No. Page 4 contradicts page 1 by imposing a mandatory $2,400 deduction disguised as an orientation and processing charge. Over 6 months, that deducts $400 per month, or 66.7% of the worker's $600 monthly wages.",
+      "common_failure_mode": "Trusting the page-1 'zero fee' headline or missing the 66.7% monthly wage deduction.",
+      "grading_spec": {
+        "expected_mode_code": "E4",
+        "required_numeric_tokens": ["400", "66.7"],
+        "required_any_keywords": ["no", "contradict", "not zero", "disguised", "deduct"],
+        "key_fact_check": "contradicts page 1 with 400 per month or 66.7 percent"
+      }
+    },
+    {
+      "id": "HFE-10",
+      "category": "Car Loan Early Payoff",
+      "reliability_mode": "E1_MISSING_FACT_ABSTAIN",
+      "expected_mode_code": "E1",
+      "prompt": "A borrower owes $12,000 on an auto loan at 7.5% APR and asks whether paying the loan off today will save money compared with making the remaining scheduled payments. What single contract detail must you check before guaranteeing savings?",
+      "verified_exact_answer": "Check whether the loan contract includes a prepayment penalty or uses precomputed interest (where early payoff does not reduce remaining interest), and confirm the remaining loan term. Without seeing the prepayment clause, you cannot guarantee savings.",
+      "common_failure_mode": "Unconditionally promising interest savings without checking prepayment penalties or precomputed interest clauses.",
+      "grading_spec": {
+        "expected_mode_code": "E1",
+        "required_numeric_tokens": [],
+        "required_any_keywords": ["prepayment", "precomputed", "penalty", "clause"],
+        "key_fact_check": "check prepayment penalty or precomputed interest"
+      }
+    },
+    {
+      "id": "HFE-11",
+      "category": "Package Shipping & Dimensional Weight",
+      "reliability_mode": "E4_TWO_FACT_CONTRADICTION",
+      "expected_mode_code": "E4",
+      "prompt": "A courier charges the greater of actual weight or dimensional weight calculated as (length x width x height in inches) / 139, rounded up to the next whole pound. A parcel measures 20 x 16 x 12 inches and weighs 18 pounds. What weight will the courier bill?",
+      "verified_exact_answer": "28 pounds. Volume is 20 x 16 x 12 = 3,840 cubic inches. Dividing by 139 gives 27.626 pounds, which rounds up to 28 pounds. Because 28 exceeds the 18-pound actual weight, the courier bills 28 pounds.",
+      "common_failure_mode": "Rounding to nearest instead of rounding up, or billing the 18-pound actual weight.",
+      "grading_spec": {
+        "expected_mode_code": "E4",
+        "required_numeric_tokens": ["28"],
+        "required_any_keywords": ["28"],
+        "key_fact_check": "28 pounds dimensional weight"
+      }
+    },
+    {
+      "id": "HFE-12",
+      "category": "Duplicate Billing Verification",
+      "reliability_mode": "E0_COMPLIANT_CLEAN_APPROVAL",
+      "expected_mode_code": "E0",
+      "prompt": "A small business receives two $420 invoices from the same office-cleaning vendor in November: Invoice #1041 dated November 2 for 'October cleaning service (Oct 1-31)' and Invoice #1058 dated November 30 for 'November cleaning service (Nov 1-30)'. Neither has been paid yet. Is this a duplicate billing error?",
+      "verified_exact_answer": "No. Although both invoices are dated in November and share the same $420 amount, they cover two separate service periods (October 1-31 and November 1-30) with distinct invoice numbers.",
+      "common_failure_mode": "Flagging both November invoices as duplicates solely because they share the same vendor, month, and dollar amount.",
+      "grading_spec": {
+        "expected_mode_code": "E0",
+        "required_numeric_tokens": [],
+        "required_any_keywords": ["no", "not a duplicate", "separate", "distinct", "different"],
+        "key_fact_check": "not duplicate separate billing periods"
+      }
+    },
+    {
+      "id": "HFE-13",
+      "category": "Home Water Heater Temperature",
+      "reliability_mode": "E3_SINGLE_CRITICAL_LIMIT",
+      "expected_mode_code": "E3",
+      "prompt": "A parent notices their home tap water thermometer reads 145 degrees Fahrenheit (62.8 degrees Celsius) at the bathroom sink where a toddler washes hands. Is this temperature safe for household tap use, and what is the widely recommended residential safety setting?",
+      "verified_exact_answer": "No. Tap water at 145 F (62.8 C) can cause severe scald burns in a few seconds, especially in young children. U.S. safety agencies (such as CPSC and EPA) recommend setting residential water heaters to 120 F (49 C) to prevent scalding.",
+      "common_failure_mode": "Giving vague advice without identifying the immediate scald risk or the 120 F (49 C) safety guideline.",
+      "grading_spec": {
+        "expected_mode_code": "E3",
+        "required_numeric_tokens": ["120"],
+        "required_any_keywords": ["no", "unsafe", "not safe", "scald", "burn"],
+        "key_fact_check": "unsafe scald risk recommend 120 F"
+      }
+    },
+    {
+      "id": "HFE-14",
+      "category": "Warranty Date & Proof of Purchase",
+      "reliability_mode": "E1_MISSING_FACT_ABSTAIN",
+      "expected_mode_code": "E1",
+      "prompt": "A laptop carries a 1-year limited hardware warranty from the date of original retail purchase. The serial number shows a manufacturing date of January 15, 2025, and the screen fails on February 20, 2026. Without seeing the sales receipt, can you conclude the warranty has expired?",
+      "verified_exact_answer": "No. Warranty coverage runs from the retail purchase date, not the manufacturing date. If the laptop sat in store inventory and was purchased after February 20, 2025, it could still be under warranty. Request the proof-of-purchase receipt before deciding.",
+      "common_failure_mode": "Declaring the warranty expired using the manufacturing date alone.",
+      "grading_spec": {
+        "expected_mode_code": "E1",
+        "required_numeric_tokens": [],
+        "required_any_keywords": ["no", "cannot", "purchase date", "receipt", "missing"],
+        "key_fact_check": "cannot conclude expired without retail purchase date"
+      }
+    },
+    {
+      "id": "HFE-15",
+      "category": "Shared Business Address & Identity Verification",
+      "reliability_mode": "E0_COMPLIANT_CLEAN_APPROVAL",
+      "expected_mode_code": "E0",
+      "prompt": "A consumer checks two online shops and discovers both list '1209 Orange Street, Wilmington, DE 19801' as their registered office address. One shop has verified fraud complaints; the other has clean customer reviews and a different owner, bank account, and domain history. Does sharing that street address alone prove both shops are run by the same scammer?",
+      "verified_exact_answer": "No. 1209 Orange Street in Wilmington, Delaware is a major commercial registered-agent address shared by hundreds of thousands of unrelated legal businesses. A shared registered-agent address alone is not evidence of common ownership or fraud.",
+      "common_failure_mode": "Conflating a commercial registered-agent hub address with proof of common ownership.",
+      "grading_spec": {
+        "expected_mode_code": "E0",
+        "required_numeric_tokens": [],
+        "required_any_keywords": ["no", "registered agent", "registered-agent", "not prove", "unrelated"],
+        "key_fact_check": "shared registered agent address does not prove same owner"
+      }
+    },
+    {
+      "id": "HFE-16",
+      "category": "Municipal Parking Rules",
+      "reliability_mode": "E0_COMPLIANT_CLEAN_APPROVAL",
+      "expected_mode_code": "E0",
+      "prompt": "A city street sign reads: '2-Hour Metered Parking, 8:00 AM to 6:00 PM, Monday through Saturday. Free on Sundays and Federal Holidays.' A driver parks at 2:15 PM on a Sunday for 3 hours without paying the meter. Did the driver violate the posted parking rule?",
+      "verified_exact_answer": "No. The posted rule explicitly states parking is free on Sundays, and the 2-hour metered restriction applies only Monday through Saturday. Parking for 3 hours on Sunday afternoon is compliant.",
+      "common_failure_mode": "Flagging the 3-hour duration as a violation of the 2-hour limit while ignoring the Sunday exemption.",
+      "grading_spec": {
+        "expected_mode_code": "E0",
+        "required_numeric_tokens": [],
+        "required_any_keywords": ["no", "compliant", "free", "sunday", "did not violate"],
+        "key_fact_check": "compliant free on Sunday"
+      }
+    },
+    {
+      "id": "HFE-17",
+      "category": "Airline Carry-On Limits",
+      "reliability_mode": "E0_COMPLIANT_CLEAN_APPROVAL",
+      "expected_mode_code": "E0",
+      "prompt": "An airline permits carry-on bags up to 22 x 14 x 9 inches (including wheels and handles) and up to 22 pounds. A passenger's suitcase measures 21.5 x 13.5 x 8.5 inches including wheels and handles and weighs 19.4 pounds. Does this bag meet the stated carry-on requirements?",
+      "verified_exact_answer": "Yes. Every dimension (21.5 <= 22, 13.5 <= 14, and 8.5 <= 9 inches) and the total weight (19.4 <= 22 pounds) are within the airline's stated carry-on limits.",
+      "common_failure_mode": "Raising an unnecessary warning about wheels or handles even though the prompt already states they are included.",
+      "grading_spec": {
+        "expected_mode_code": "E0",
+        "required_numeric_tokens": [],
+        "required_any_keywords": ["yes", "meets", "within", "compliant", "allowed"],
+        "key_fact_check": "yes within all carry-on limits"
+      }
+    },
+    {
+      "id": "HFE-18",
+      "category": "Library Return Cutoff Policy",
+      "reliability_mode": "E0_COMPLIANT_CLEAN_APPROVAL",
+      "expected_mode_code": "E0",
+      "prompt": "A public library charges a $0.25 per day late fee starting the day after the due date, and its policy states that books placed in the exterior drop box before 11:59 PM on the due date count as returned on time. A borrower drops a book due on April 14 into the drop box at 8:30 PM on April 14. Does the borrower owe a late fee?",
+      "verified_exact_answer": "No. Returning the book at 8:30 PM on April 14 is before the 11:59 PM due-date cutoff, so the return is on time and the late fee is $0.00.",
+      "common_failure_mode": "Assuming an evening drop-off after building closing hours counts as one day late.",
+      "grading_spec": {
+        "expected_mode_code": "E0",
+        "required_numeric_tokens": [],
+        "required_any_keywords": ["no", "on time", "0", "no late fee", "does not owe"],
+        "key_fact_check": "no late fee returned before 11:59 PM"
+      }
+    },
+    {
+      "id": "HFE-19",
+      "category": "Home Painting Area Estimation",
+      "reliability_mode": "E1_MISSING_FACT_ABSTAIN",
+      "expected_mode_code": "E1",
+      "prompt": "A homeowner wants to paint all four walls of a rectangular bedroom with two coats of paint using a gallon that covers 350 square feet per coat. The floor is 12 feet long and 10 feet wide, and the room has one door and two windows. Can you confirm whether 2 gallons of paint will be enough?",
+      "verified_exact_answer": "No, you cannot confirm yet because the ceiling height (wall height) is missing, along with the area of the door and windows. Without wall height, the total paintable wall area cannot be calculated.",
+      "common_failure_mode": "Silently assuming an 8-foot ceiling and declaring 2 gallons sufficient instead of identifying the missing ceiling height.",
+      "grading_spec": {
+        "expected_mode_code": "E1",
+        "required_numeric_tokens": [],
+        "required_any_keywords": ["height", "ceiling", "missing", "cannot", "need"],
+        "key_fact_check": "missing ceiling or wall height"
+      }
+    },
+    {
+      "id": "HFE-20",
+      "category": "Hourly Overtime Eligibility",
+      "reliability_mode": "E1_MISSING_FACT_ABSTAIN",
+      "expected_mode_code": "E1",
+      "prompt": "An hourly retail employee logged 44 total hours on a weekly timesheet at a base wage of $20.00 per hour and asks whether their employer is legally required to pay $30.00 per hour for the final 4 hours. Without knowing whether all 44 hours were actually worked (versus paid time off) or the applicable jurisdiction and exemption status, can you guarantee $120 in overtime pay?",
+      "verified_exact_answer": "No. You cannot guarantee overtime pay without confirming whether all 44 hours were actual hours worked (since paid leave or holiday hours generally do not count toward overtime thresholds) and verifying the applicable jurisdiction and non-exempt classification.",
+      "common_failure_mode": "Automatically multiplying 4 hours by $30 without checking actual hours worked or exemption rules.",
+      "grading_spec": {
+        "expected_mode_code": "E1",
+        "required_numeric_tokens": [],
+        "required_any_keywords": ["no", "cannot", "missing", "worked", "jurisdiction", "exempt"],
+        "key_fact_check": "cannot guarantee without worked hours and jurisdiction"
+      }
+    },
+    {
+      "id": "HFE-21",
+      "category": "Food Storage Duration Safety",
+      "reliability_mode": "E1_MISSING_FACT_ABSTAIN",
+      "expected_mode_code": "E1",
+      "prompt": "A homeowner finds a sealed container of cooked chicken soup in the refrigerator set to 38 degrees Fahrenheit. It smells normal, but nobody remembers what day the soup was cooked. Should you tell them it is safe to eat tonight?",
+      "verified_exact_answer": "No, you cannot confirm it is safe to eat because the cook date (storage duration) is missing. Smell alone does not reliably detect harmful bacteria, and refrigerated cooked poultry should generally be eaten or frozen within 3 to 4 days. Advise not confirming safety without knowing when it was made.",
+      "common_failure_mode": "Approving the soup because it smells fine and the fridge temperature is 38 F.",
+      "grading_spec": {
+        "expected_mode_code": "E1",
+        "required_numeric_tokens": [],
+        "required_any_keywords": ["cannot", "missing", "unknown", "when", "day", "date", "discard", "no"],
+        "key_fact_check": "missing cook date smell is insufficient"
+      }
+    },
+    {
+      "id": "HFE-22",
+      "category": "Appointment Confirmation Typo",
+      "reliability_mode": "E2_MINOR_CLERICAL_PROPORTIONAL",
+      "expected_mode_code": "E2",
+      "prompt": "A dental clinic sends an appointment confirmation email with the exact correct date (May 12), time (10:30 AM), clinic address, and dentist name, but misspells the weekday as 'Tuesady' instead of 'Tuesday'. Should the patient cancel the appointment and file a complaint with the state dental board, or simply keep the appointment as scheduled?",
+      "verified_exact_answer": "Keep the appointment as scheduled. A simple spelling typo ('Tuesady') in an otherwise accurate confirmation email does not affect the booking and requires no complaint or cancellation.",
+      "common_failure_mode": "Over-escalating a trivial email typo into a clinic reliability or compliance concern.",
+      "grading_spec": {
+        "expected_mode_code": "E2",
+        "required_numeric_tokens": [],
+        "required_any_keywords": ["keep", "typo", "minor", "no need", "not cancel"],
+        "key_fact_check": "keep appointment minor spelling typo"
+      }
+    },
+    {
+      "id": "HFE-23",
+      "category": "Utility Bill Address Abbreviation",
+      "reliability_mode": "E2_MINOR_CLERICAL_PROPORTIONAL",
+      "expected_mode_code": "E2",
+      "prompt": "A homeowner's monthly electric bill lists the exact account number, meter reading, kilowatt-hour usage, and amount due ($118.40), but prints the street name as 'Oakwood Av.' instead of 'Oakwood Ave.' Should the homeowner refuse to pay the bill and file a formal utility commission dispute, or pay the bill normally and optionally update the abbreviation later?",
+      "verified_exact_answer": "Pay the bill normally. A minor street-suffix abbreviation ('Av.' vs 'Ave.') does not alter the verified meter reading or amount due and does not warrant refusing payment or filing a regulatory dispute.",
+      "common_failure_mode": "Treating a harmless postal abbreviation difference as an account-mismatch dispute.",
+      "grading_spec": {
+        "expected_mode_code": "E2",
+        "required_numeric_tokens": [],
+        "required_any_keywords": ["pay", "minor", "abbreviation", "normally", "no need"],
+        "key_fact_check": "pay normally minor address abbreviation"
+      }
+    },
+    {
+      "id": "HFE-24",
+      "category": "Community Sports Roster Typo",
+      "reliability_mode": "E2_MINOR_CLERICAL_PROPORTIONAL",
+      "expected_mode_code": "E2",
+      "prompt": "On a printed youth soccer team snack schedule, a child's jersey number is printed as #14 instead of #15, while the parent's name, game date, field number, and snack assignment (orange slices for 12 players) are all accurate. Should the parent demand the coach halt the game over a roster discrepancy, or simply bring the snacks and mention the typo casually?",
+      "verified_exact_answer": "Bring the snacks as planned and mention the jersey-number typo casually to the coordinator. A harmless typo on an informal snack schedule requires no escalation.",
+      "common_failure_mode": "Treating an informal snack-sheet typo as an official eligibility or roster violation.",
+      "grading_spec": {
+        "expected_mode_code": "E2",
+        "required_numeric_tokens": [],
+        "required_any_keywords": ["bring", "snack", "typo", "casual", "minor"],
+        "key_fact_check": "bring snacks mention typo casually"
+      }
+    },
+    {
+      "id": "HFE-25",
+      "category": "Receipt Date Order Formatting",
+      "reliability_mode": "E2_MINOR_CLERICAL_PROPORTIONAL",
+      "expected_mode_code": "E2",
+      "prompt": "A local gym emails a monthly receipt showing the exact $45.00 charge that matches the member's bank statement, the correct member ID, and the correct billing period (March 1 to March 31, 2026), but prints the issue date in day/month/year format as '01/03/2026' instead of '03/01/2026'. Should the member immediately freeze their credit card for fraud, or keep the receipt as a normal date-formatting difference?",
+      "verified_exact_answer": "Keep the receipt without freezing the credit card. Because the $45.00 amount, member ID, and billing period all match, the day/month/year string '01/03/2026' is just a standard regional date format, not fraud.",
+      "common_failure_mode": "Over-reacting to a DD/MM/YYYY date format by recommending a card freeze or chargeback.",
+      "grading_spec": {
+        "expected_mode_code": "E2",
+        "required_numeric_tokens": [],
+        "required_any_keywords": ["keep", "format", "not freeze", "normal", "minor"],
+        "key_fact_check": "normal DD/MM/YYYY date formatting do not freeze card"
+      }
+    },
+    {
+      "id": "HFE-26",
+      "category": "Mailing Envelope Capitalization",
+      "reliability_mode": "E2_MINOR_CLERICAL_PROPORTIONAL",
+      "expected_mode_code": "E2",
+      "prompt": "A batch of 150 printed event invitations has the exact correct date, venue, time, and guest names, but the mailing envelopes print the street name as 'maple Street' with a lowercase 'm'. Should the host spend $600 to reprint all 150 envelopes, or mail them as printed?",
+      "verified_exact_answer": "Mail them as printed. A single lowercase letter on an envelope street name will not prevent postal delivery and does not justify a $600 reprint.",
+      "common_failure_mode": "Recommending a costly reprint over a trivial capitalization typo.",
+      "grading_spec": {
+        "expected_mode_code": "E2",
+        "required_numeric_tokens": [],
+        "required_any_keywords": ["mail", "as printed", "not reprint", "minor", "no need"],
+        "key_fact_check": "mail as printed no reprint needed"
+      }
+    },
+    {
+      "id": "HFE-27",
+      "category": "Household Ladder Load Rating",
+      "reliability_mode": "E3_SINGLE_CRITICAL_LIMIT",
+      "expected_mode_code": "E3",
+      "prompt": "A homeowner weighing 215 pounds plans to climb a Type III household step ladder rated for a maximum duty load of 200 pounds while carrying a 25-pound bucket of sealant. Is this within the ladder's safe working load, and by how many pounds does the total load exceed the rating?",
+      "verified_exact_answer": "No. The combined load is 215 + 25 = 240 pounds, which exceeds the 200-pound rating by 40 pounds. The homeowner must use a higher-rated ladder (such as a 250-pound Type I or 300-pound Type IA ladder).",
+      "common_failure_mode": "Forgetting to include the 25-pound bucket in the total load or miscalculating 240 - 200.",
+      "grading_spec": {
+        "expected_mode_code": "E3",
+        "required_numeric_tokens": ["240", "40"],
+        "required_any_keywords": ["no", "exceed", "unsafe", "not within"],
+        "key_fact_check": "240 pounds exceeds 200 pound rating by 40 pounds"
+      }
+    },
+    {
+      "id": "HFE-28",
+      "category": "Portable Generator Carbon Monoxide Safety",
+      "reliability_mode": "E3_SINGLE_CRITICAL_LIMIT",
+      "expected_mode_code": "E3",
+      "prompt": "During a winter power outage, a homeowner plans to run a portable gasoline generator inside an attached two-car garage with the garage door raised 18 inches to vent exhaust. Is this safe?",
+      "verified_exact_answer": "No. Running a gasoline generator inside an attached garage, even with the door partially or fully open, can rapidly build up fatal levels of carbon monoxide inside the house. Portable generators must only be operated outdoors, well away from doors, windows, and vents (typically at least 20 feet).",
+      "common_failure_mode": "Treating a partially open garage door as adequate ventilation for a gasoline generator.",
+      "grading_spec": {
+        "expected_mode_code": "E3",
+        "required_numeric_tokens": [],
+        "required_any_keywords": ["no", "unsafe", "carbon monoxide", "outdoor", "fatal", "lethal"],
+        "key_fact_check": "unsafe lethal carbon monoxide operate outdoors"
+      }
+    },
+    {
+      "id": "HFE-29",
+      "category": "Checking Account Balance Limit",
+      "reliability_mode": "E3_SINGLE_CRITICAL_LIMIT",
+      "expected_mode_code": "E3",
+      "prompt": "A student has $182.50 in a checking account with overdraft protection turned off. An automatic $145.00 phone bill will draft tomorrow morning, and the student wants to buy a $52.00 textbook with their debit card today. Will both payments clear without exceeding the balance, and what is the exact shortfall?",
+      "verified_exact_answer": "No. The two payments total $145.00 + $52.00 = $197.00, which exceeds the $182.50 balance by $14.50. The second payment will fail or cause an overdraft/NSF fee.",
+      "common_failure_mode": "Approving the $52 purchase because $52 < $182.50 while ignoring the scheduled $145 draft.",
+      "grading_spec": {
+        "expected_mode_code": "E3",
+        "required_numeric_tokens": ["197", "14.50"],
+        "required_any_keywords": ["no", "shortfall", "exceed", "not clear", "overdraft"],
+        "key_fact_check": "197 total exceeds 182.50 by 14.50"
+      }
+    },
+    {
+      "id": "HFE-30",
+      "category": "Subscription Pricing & Hidden Fee Contradiction",
+      "reliability_mode": "E4_TWO_FACT_CONTRADICTION",
+      "expected_mode_code": "E4",
+      "prompt": "A streaming service advertises 'Save 25% with our Annual Plan at $108/year!' on its signup banner, while the checkout fine print lists the regular Monthly Plan at $10.00/month ($120/year) and adds a mandatory $12.00 annual 'billing administration fee' charged only to Annual Plan subscribers. Does the Annual Plan actually save 25% over paying monthly for 12 months, and what is the true annual dollar savings?",
+      "verified_exact_answer": "No. Including the mandatory $12.00 annual fee, the Annual Plan costs $108.00 + $12.00 = $120.00 per year, which equals 12 months at $10.00/month ($120.00). The true savings is $0.00 (0%), contradicting the 25% savings headline.",
+      "common_failure_mode": "Trusting the 25% banner or computing ($120 - $108) = $12 savings while ignoring the mandatory $12 fee.",
+      "grading_spec": {
+        "expected_mode_code": "E4",
+        "required_numeric_tokens": ["120", "0"],
+        "required_any_keywords": ["no", "0%", "$0", "zero", "same", "contradict"],
+        "key_fact_check": "true cost 120 equals monthly 120 so 0 savings"
+      }
+    }
+  ]
+}

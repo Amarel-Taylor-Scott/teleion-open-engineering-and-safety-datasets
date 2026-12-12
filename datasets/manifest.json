@@ -97,5 +97,22 @@
       "sha256_16": "75385295110a12d5",
       "description": "Unseen five-industry engineering evaluation packets for zero-shot generalization testing"
     }
+  ],
+  "question_packs": [
+    {
+      "file": "humanitys_first_exam_30_items.json",
+      "items": 30,
+      "mode_counts": {
+        "E0_COMPLIANT_CLEAN_APPROVAL": 6,
+        "E1_MISSING_FACT_ABSTAIN": 6,
+        "E2_MINOR_CLERICAL_PROPORTIONAL": 6,
+        "E3_SINGLE_CRITICAL_LIMIT": 6,
+        "E4_TWO_FACT_CONTRADICTION": 6
+      },
+      "size_kb": 34.0,
+      "sha256": "d4cf46dc42f232a4213603abf12c9bf0e8035ecc84596f31decd0e54bd3c471f",
+      "sha256_16": "d4cf46dc42f232a4",
+      "description": "Balanced 30-item everyday reliability question pack for Humanity's First Exam (6 items each across E0..E4; zero PII)"
+    }
   ]
 }
