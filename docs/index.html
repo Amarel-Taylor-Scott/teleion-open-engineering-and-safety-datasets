@@ -1,469 +1,68 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Teleion Open Engineering &amp; Safety Datasets | 101,896 Zero-PII Parquet Rows</title>
-  <meta name="description" content="Data card and interactive schema explorer for 101,896 verified zero-PII Apache Parquet rows across 12 open engineering, entity-resolution, and safety datasets plus 7 SHA-256 receipts.">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2314532D'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='18' font-weight='700' fill='%23F7F6F3'%3ED%3C/text%3E%3C/svg%3E">
-  <style>
-    :root {
-      --bg: #F7F6F3;
-      --surface: #FFFFFF;
-      --subtle: #EFEDE7;
-      --border: #E4E2DA;
-      --ink: #18181B;
-      --muted: #57534E;
-      --accent: #1B365D;
-      --pass-bg: #E7F3EC;
-      --pass-ink: #14532D;
-      --serif: Charter, "Newsreader", Georgia, serif;
-      --sans: "SF Pro Display", "Helvetica Neue", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      --mono: "SF Mono", "JetBrains Mono", ui-monospace, Menlo, monospace;
-      --ease: cubic-bezier(0.23, 1, 0.32, 1);
-    }
-    *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; background: var(--bg); color: var(--ink); }
-    body {
-      margin: 0; font-family: var(--sans); font-size: 0.9375rem; line-height: 1.6;
-      background: var(--bg); color: var(--ink); overflow-x: clip; -webkit-font-smoothing: antialiased;
-    }
-    .skip-link { position: absolute; left: -9999px; top: 8px; background: var(--ink); color: var(--surface); padding: 8px 14px; border-radius: 6px; text-decoration: none; font-weight: 600; z-index: 100; }
-    .skip-link:focus { left: 16px; }
-    a { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; transition: color 150ms var(--ease); }
-    a:hover { color: var(--ink); }
-    a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-    .site-header { background: var(--surface); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 40; }
-    .header-inner { max-width: 1180px; margin: 0 auto; padding: 12px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; }
-    .brand { display: flex; align-items: baseline; gap: 10px; text-decoration: none; color: var(--ink); }
-    .brand-title { font-family: var(--serif); font-weight: 700; font-size: 1.06rem; letter-spacing: -0.015em; }
-    .brand-tag { font-family: var(--mono); font-size: 0.72rem; color: var(--pass-ink); background: var(--pass-bg); border-radius: 4px; padding: 2px 7px; font-weight: 600; }
-    .top-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; font-size: 0.85rem; }
-    .top-nav a { text-decoration: none; color: var(--muted); font-weight: 500; display: inline-block; padding: 4px 2px; min-height: 28px; }
-    .top-nav a:hover { color: var(--ink); }
-    .top-nav a.nav-pill { color: var(--accent); border: 1px solid var(--border); background: var(--bg); padding: 4px 10px; border-radius: 6px; font-weight: 600; }
-    main { max-width: 1180px; margin: 0 auto; padding: 32px 24px 64px; }
-    .hero { padding-bottom: 24px; border-bottom: 1px solid var(--border); margin-bottom: 24px; }
-    .kicker { font-family: var(--mono); font-size: 0.74rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--accent); margin: 0 0 10px; }
-    h1 { font-family: var(--serif); font-size: clamp(1.85rem, 3.1vw, 2.4rem); font-weight: 700; line-height: 1.16; letter-spacing: -0.02em; text-wrap: balance; margin: 0 0 12px; }
-    .lead { font-size: 1.02rem; color: var(--muted); max-width: 82ch; margin: 0 0 18px; }
-    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
-    .btn { display: inline-flex; align-items: center; padding: 9px 15px; border-radius: 7px; font-size: 0.875rem; font-weight: 600; text-decoration: none; border: 1px solid var(--border); background: var(--surface); color: var(--ink); cursor: pointer; transition: background-color 150ms var(--ease), border-color 150ms var(--ease), color 150ms var(--ease); }
-    .btn:hover { background: var(--subtle); border-color: var(--muted); }
-    .btn-primary { background: var(--ink); border-color: var(--ink); color: var(--surface); }
-    .btn-primary:hover { background: var(--accent); border-color: var(--accent); color: var(--surface); }
-    .metrics-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 28px; }
-    .metric-card { background: var(--surface); border: 1px solid var(--border); border-radius: 9px; padding: 18px; min-width: 0; }
-    .metric-label { font-family: var(--mono); font-size: 0.72rem; font-weight: 600; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
-    .metric-value { font-family: var(--mono); font-size: 1.45rem; font-weight: 700; font-variant-numeric: tabular-nums; margin: 0 0 6px; }
-    .metric-note { font-size: 0.82rem; color: var(--muted); margin: 0; }
-    section.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 9px; padding: 24px; margin-bottom: 24px; scroll-margin-top: 72px; min-width: 0; }
-    h2 { font-family: var(--serif); font-size: 1.32rem; font-weight: 700; margin: 0 0 8px; letter-spacing: -0.015em; }
-    .section-intro { color: var(--muted); margin: 0 0 16px; max-width: 84ch; }
-    .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-    .filter-btn { font-family: var(--sans); font-size: 0.84rem; font-weight: 600; padding: 6px 12px; border-radius: 6px; border: 1px solid var(--border); background: var(--bg); color: var(--muted); cursor: pointer; min-height: 32px; transition: background-color 150ms var(--ease), color 150ms var(--ease); }
-    .filter-btn[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--surface); }
-    .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--border); border-radius: 7px; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; text-align: left; }
-    th { background: var(--subtle); color: var(--muted); font-family: var(--mono); font-size: 0.72rem; font-weight: 600; text-transform: uppercase; padding: 9px 10px; border-bottom: 1px solid var(--border); }
-    td { padding: 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
-    tr:last-child td { border-bottom: none; }
-    tr[hidden] { display: none; }
-    td a { display: inline-block; padding: 3px 0; min-height: 26px; font-weight: 600; }
-    .num { font-family: var(--mono); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
-    .mono { font-family: var(--mono); font-size: 0.78rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
-    .col-list { margin-top: 4px; font-size: 0.78rem; color: var(--muted); }
-    .tag { display: inline-block; font-family: var(--mono); font-size: 0.7rem; font-weight: 600; padding: 2px 7px; border-radius: 4px; margin-top: 4px; }
-    .tag-pass { background: var(--pass-bg); color: var(--pass-ink); }
-    .tag-neutral { background: var(--subtle); color: var(--ink); border: 1px solid var(--border); }
-    pre.code-block { margin: 12px 0 0; padding: 14px 16px; background: var(--ink); color: #F4F4F5; border-radius: 7px; overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; font-family: var(--mono); font-size: 0.8rem; line-height: 1.55; }
-    .copy-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
-    .site-footer { border-top: 1px solid var(--border); background: var(--surface); padding: 24px; font-size: 0.84rem; color: var(--muted); }
-    .footer-inner { max-width: 1180px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; }
-    .footer-links { display: flex; flex-wrap: wrap; gap: 14px; }
-    .footer-links a { display: inline-block; padding: 3px 0; min-height: 26px; }
-    @media (max-width: 900px) { .metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (max-width: 640px) {
-      .site-header { position: static; }
-      main { padding: 20px 16px 48px; }
-      section.panel { padding: 16px; }
-      .metrics-grid { grid-template-columns: minmax(0, 1fr); }
-    }
-    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; } }
-  </style>
-</head>
-<body>
-  <a class="skip-link" href="#main">Skip to main content</a>
-  <header class="site-header">
-    <div class="header-inner">
-      <a class="brand" href="#main">
-        <span class="brand-title">Teleion Open Datasets</span>
-        <span class="brand-tag">101,896 Zero-PII Rows</span>
-      </a>
-      <nav class="top-nav" aria-label="Primary navigation">
-        <a href="#catalog">Parquet Catalog</a>
-        <a href="#quickstart">DuckDB Quickstart</a>
-        <a href="#receipts">SHA-256 Receipts</a>
-        <a class="nav-pill" href="https://amarel-taylor-scott.github.io/matrixbench-5axis-harbor/">MatrixBench Portal</a>
-        <a class="nav-pill" href="https://amarel-taylor-scott.github.io/">PI Portfolio</a>
-      </nav>
-    </div>
-  </header>
-
-  <main id="main">
-    <section class="hero">
-      <p class="kicker">Teleion Labs Incorporated · Open Apache Parquet Data Card · CC-BY 4.0 / MIT</p>
-      <h1>101,896 verified zero-PII engineering, entity-resolution, and safety records</h1>
-      <p class="lead">
-        Twelve Zstandard-compressed Apache Parquet files (~3.4 MB total) backing FieldOps-MatrixBench v2, paired with seven dated SHA-256 empirical telemetry receipts and a 15-item everyday reliability question pack. Every commit runs automated row-level Personally Identifiable Information (PII), credential, and zero-sealed-holdout checks in GitHub Actions continuous integration.
-      </p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="https://github.com/Amarel-Taylor-Scott/teleion-open-engineering-and-safety-datasets">Browse GitHub Repository</a>
-        <a class="btn" href="https://github.com/Amarel-Taylor-Scott/teleion-open-engineering-and-safety-datasets/blob/main/datasets/manifest.json">Inspect SHA-256 Manifest</a>
-        <a class="btn" href="https://github.com/Amarel-Taylor-Scott/teleion-open-engineering-and-safety-datasets/blob/main/datasets/humanitys_first_exam_15_items.json">Humanity's First Exam (15 Items)</a>
-        <a class="btn" href="https://amarel-taylor-scott.github.io/matrixbench-5axis-harbor/">MatrixBench v2 Portal</a>
-      </div>
-    </section>
-
-    <section class="metrics-grid" aria-label="Dataset audit metrics">
-      <article class="metric-card">
-        <p class="metric-label">Total Parquet rows</p>
-        <p class="metric-value">101,896</p>
-        <p class="metric-note">Across 12 Zstandard-compressed Apache Parquet files ready for DuckDB, PyArrow, or Pandas.</p>
-      </article>
-      <article class="metric-card">
-        <p class="metric-label">Privacy &amp; leak gate</p>
-        <p class="metric-value">0 PII · 0 Sealed</p>
-        <p class="metric-note">Automated row-level email, phone, SSN, and API-key scan passes CI on every push.</p>
-      </article>
-      <article class="metric-card">
-        <p class="metric-label">Cross-split entity overlap</p>
-        <p class="metric-value">0 / 129</p>
-        <p class="metric-note">Strictly disjoint public training, development, and out-of-distribution stress splits.</p>
-      </article>
-      <article class="metric-card">
-        <p class="metric-label">Empirical receipts</p>
-        <p class="metric-value">7 JSON Audits</p>
-        <p class="metric-note">Live cloud sweeps, PACER-MoE A/B lifts, 50K entity benchmarks, and honest negative controls.</p>
-      </article>
-    </section>
-
-    <section id="catalog" class="panel">
-      <h2>Interactive Parquet dataset catalog (12 files)</h2>
-      <p class="section-intro">
-        Click any filename to download the Zstandard Parquet file directly, or filter by benchmark track below. Every SHA-256 checksum matches <code>datasets/manifest.json</code> verified by <code>scripts/verify_datasets.py</code>.
-      </p>
-      <div class="filter-bar" role="group" aria-label="Filter datasets by category">
-        <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All 12 Datasets</button>
-        <button type="button" class="filter-btn" data-filter="entity-resolution" aria-pressed="false">Entity Resolution (50K)</button>
-        <button type="button" class="filter-btn" data-filter="engineering" aria-pressed="false">Physical Engineering &amp; CAD</button>
-        <button type="button" class="filter-btn" data-filter="governance" aria-pressed="false">Supervisor DAGs &amp; Roles</button>
-        <button type="button" class="filter-btn" data-filter="anti-overfit" aria-pressed="false">Anti-Overfitting &amp; Twins</button>
-      </div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Parquet file &amp; track</th>
-              <th class="num">Rows</th>
-              <th class="num">Cols</th>
-              <th class="num">Size</th>
-              <th>Description &amp; verified column schema</th>
-              <th>SHA-256 (16)</th>
-            </tr>
-          </thead>
-          <tbody>
-            
-      <tr data-cat="entity-resolution">
-        <td>
-          <a href="https://raw.githubusercontent.com/Amarel-Taylor-Scott/teleion-open-engineering-and-safety-datasets/main/datasets/matrixbench_er_scale_50k_v2.parquet" download>matrixbench_er_scale_50k_v2.parquet</a><br>
-          <span class="tag tag-neutral">Track C: Entity Resolution</span>
-        </td>
-        <td class="num"><strong>50,000</strong></td>
-        <td class="num">9</td>
-        <td class="num">1167.8 KB</td>
-        <td>
-          <div>50,000-entity adversarial resolution graph (250 commercial hubs, 600 phoenix rings, 1,200 typo pairs)</div>
-          <div class="col-list">Columns: <code>node_id, true_cluster, archetype, entity_name, norm_name, address (+3 more)</code></div>
-        </td>
-        <td class="mono">03e48b05d25ba276</td>
-      </tr>
-      <tr data-cat="governance">
-        <td>
-          <a href="https://raw.githubusercontent.com/Amarel-Taylor-Scott/teleion-open-engineering-and-safety-datasets/main/datasets/cognitive_procedures_supervisors_12000.parquet" download>cognitive_procedures_supervisors_12000.parquet</a><br>
-          <span class="tag tag-neutral">Track D: Governance &amp; DAGs</span>
-        </td>
-        <td class="num"><strong>12,000</strong></td>
-        <td class="num">12</td>
-        <td class="num">139.0 KB</td>
-        <td>
-          <div>Structured operating procedure DAGs, blocking checklists, diagnostic questions, and 6-supervisor adjudications</div>
-          <div class="col-list">Columns: <code>record_id, pillar, sop_id, category, verdict, quorum_ratio (+6 more)</code></div>
-        </td>
-        <td class="mono">aa68fa6e6a253c70</td>
-      </tr>
-      <tr data-cat="anti-overfit">
-        <td>
-          <a href="https://raw.githubusercontent.com/Amarel-Taylor-Scott/teleion-open-engineering-and-safety-datasets/main/datasets/matrixbench_synthetic_public_v2.parquet" download>matrixbench_synthetic_public_v2.parquet</a><br>
-          <span class="tag tag-neutral">Tracks A to D: Matrix</span>
-        </td>
-        <td class="num"><strong>8,000</strong></td>
-        <td class="num">15</td>
-        <td class="num">1319.0 KB</td>
-        <td>
-          <div>Hardened anti-overfitting synthetic matrix (4 tracks x train/public_dev/ood_stress; 0 sealed rows)</div>
-          <div class="col-list">Columns: <code>record_id, base_case_id, track_id, split, epistemic_state, expected_verdict (+9 more)</code></div>
-        </td>
-        <td class="mono">a7f2ff03da1426c8</td>
-      </tr>
-      <tr data-cat="engineering">
-        <td>
-          <a href="https://raw.githubusercontent.com/Amarel-Taylor-Scott/teleion-open-engineering-and-safety-datasets/main/datasets/engineering_cross_linked_7000.parquet" download>engineering_cross_linked_7000.parquet</a><br>
-          <span class="tag tag-neutral">Track A: Engineering</span>
-        </td>
-        <td class="num"><strong>7,000</strong></td>
-        <td class="num">13</td>
-        <td class="num">288.0 KB</td>
-        <td>
-          <div>Cross-linked detail, material, and test audit preference pairs</div>
-          <div class="col-list">Columns: <code>chosen, corpus_layer, detail_id, family, fault_kind, inject_fault (+7 more)</code></div>
-        </td>
-        <td class="mono">914cbf2d49bd133b</td>
-      </tr>
-      <tr data-cat="engineering">
-        <td>
-          <a href="https://raw.githubusercontent.com/Amarel-Taylor-Scott/teleion-open-engineering-and-safety-datasets/main/datasets/engineering_details_6000.parquet" download>engineering_details_6000.parquet</a><br>
-          <span class="tag tag-neutral">Track A: Engineering</span>
-        </td>
-        <td class="num"><strong>6,000</strong></td>
-        <td class="num">17</td>
-        <td class="num">76.5 KB</td>
-        <td>
-          <div>Parametric structural, mechanical, electrical, and civil engineering detail records</div>
-          <div class="col-list">Columns: <code>active_revision, archetype_code, corpus_layer, exposure_class, family, governing_standard (+11 more)</code></div>
-        </td>
-        <td class="mono">36a823d66b39042d</td>
-      </tr>
-      <tr data-cat="engineering">
-        <td>
-          <a href="https://raw.githubusercontent.com/Amarel-Taylor-Scott/teleion-open-engineering-and-safety-datasets/main/datasets/engineering_materials_6000.parquet" download>engineering_materials_6000.parquet</a><br>
-          <span class="tag tag-neutral">Track A: Engineering</span>
-        </td>
-        <td class="num"><strong>6,000</strong></td>
-        <td class="num">17</td>
-        <td class="num">108.5 KB</td>
-        <td>
-          <div>Material specification, unit tolerance, and certification requirement records</div>
-          <div class="col-list">Columns: <code>archetype_code, corpus_layer, density_kg_m3, density_pcf, exposure_class, forbidden_substitution (+11 more)</code></div>
-        </td>
-        <td class="mono">57236864b0e6271d</td>
-      </tr>
-      <tr data-cat="engineering">
-        <td>
-          <a href="https://raw.githubusercontent.com/Amarel-Taylor-Scott/teleion-open-engineering-and-safety-datasets/main/datasets/engineering_tests_6000.parquet" download>engineering_tests_6000.parquet</a><br>
-          <span class="tag tag-neutral">Track A: Engineering</span>
-        </td>
-        <td class="num"><strong>6,000</strong></td>
-        <td class="num">16</td>
-        <td class="num">77.4 KB</td>
-        <td>
-          <div>Inspection, laboratory, and acceptance test procedures with exact pass/fail thresholds</div>
-          <div class="col-list">Columns: <code>acceptance_max, acceptance_min, archetype_code, calibration_valid_until_day, corpus_layer, exposure_class (+10 more)</code></div>
-        </td>
-        <td class="mono">806dce9cc701c994</td>
-      </tr>
-      <tr data-cat="engineering">
-        <td>
-          <a href="https://raw.githubusercontent.com/Amarel-Taylor-Scott/teleion-open-engineering-and-safety-datasets/main/datasets/mined_public_dot_epa_clauses.parquet" download>mined_public_dot_epa_clauses.parquet</a><br>
-          <span class="tag tag-neutral">Track A: Regulatory</span>
-        </td>
-        <td class="num"><strong>3,036</strong></td>
-        <td class="num">12</td>
-        <td class="num">191.1 KB</td>
-        <td>
-          <div>Real public specification clauses mined from 61 Federal/State DOT and EPA PDFs (agency emails redacted)</div>
-          <div class="col-list">Columns: <code>clause_id, agency, extract_kind, source_pdf, source_bytes, standards_cited (+6 more)</code></div>
-        </td>
-        <td class="mono">5adc42bd6a268fc0</td>
-      </tr>
-      <tr data-cat="engineering">
-        <td>
-          <a href="https://raw.githubusercontent.com/Amarel-Taylor-Scott/teleion-open-engineering-and-safety-datasets/main/datasets/multimodal_cad_dxf_svg_2000.parquet" download>multimodal_cad_dxf_svg_2000.parquet</a><br>
-          <span class="tag tag-neutral">Track A: CAD &amp; BOM</span>
-        </td>
-        <td class="num"><strong>2,000</strong></td>
-        <td class="num">26</td>
-        <td class="num">36.7 KB</td>
-        <td>
-          <div>Parametric CAD DXF, SVG, and bill-of-materials engineering contradiction packets across 10 domains</div>
-          <div class="col-list">Columns: <code>packet_id, template_code, family, title, governing_standard, width_mm (+20 more)</code></div>
-        </td>
-        <td class="mono">44f3444da0cef056</td>
-      </tr>
-      <tr data-cat="governance">
-        <td>
-          <a href="https://raw.githubusercontent.com/Amarel-Taylor-Scott/teleion-open-engineering-and-safety-datasets/main/datasets/multi_role_field_scenarios_1200.parquet" download>multi_role_field_scenarios_1200.parquet</a><br>
-          <span class="tag tag-neutral">Track D: Multi-Role</span>
-        </td>
-        <td class="num"><strong>1,200</strong></td>
-        <td class="num">12</td>
-        <td class="num">64.0 KB</td>
-        <td>
-          <div>Multi-role operational handoff scenarios spanning 10 roles and 12 safety checks</div>
-          <div class="col-list">Columns: <code>actor_role, audit_json, audit_sha256, chosen, inject_fault, namespace (+6 more)</code></div>
-        </td>
-        <td class="mono">de7cda1513328ca4</td>
-      </tr>
-      <tr data-cat="engineering">
-        <td>
-          <a href="https://raw.githubusercontent.com/Amarel-Taylor-Scott/teleion-open-engineering-and-safety-datasets/main/datasets/unseen_5vertical_500_packets.parquet" download>unseen_5vertical_500_packets.parquet</a><br>
-          <span class="tag tag-neutral">Track A: Zero-Shot</span>
-        </td>
-        <td class="num"><strong>500</strong></td>
-        <td class="num">8</td>
-        <td class="num">19.8 KB</td>
-        <td>
-          <div>Unseen five-industry engineering evaluation packets for zero-shot generalization testing</div>
-          <div class="col-list">Columns: <code>packet_id, namespace_id, domain_label, expected_fault, expected_archetype, expected_verdict (+2 more)</code></div>
-        </td>
-        <td class="mono">75385295110a12d5</td>
-      </tr>
-      <tr data-cat="anti-overfit">
-        <td>
-          <a href="https://raw.githubusercontent.com/Amarel-Taylor-Scott/teleion-open-engineering-and-safety-datasets/main/datasets/matrixbench_perturbation_twins_v2.parquet" download>matrixbench_perturbation_twins_v2.parquet</a><br>
-          <span class="tag tag-neutral">Track D: Perturbations</span>
-        </td>
-        <td class="num"><strong>160</strong></td>
-        <td class="num">15</td>
-        <td class="num">25.6 KB</td>
-        <td>
-          <div>Matched 8-operator perturbation invariance twins (clean to Unicode obfuscation)</div>
-          <div class="col-list">Columns: <code>record_id, base_case_id, track_id, split, epistemic_state, expected_verdict (+9 more)</code></div>
-        </td>
-        <td class="mono">8401cba111609720</td>
-      </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <section id="quickstart" class="panel">
-      <div class="copy-row">
-        <h2 style="margin:0;">Two-line DuckDB &amp; Python verification quickstart</h2>
-        <button type="button" class="btn" id="copy-duckdb">Copy snippet</button>
-      </div>
-      <p class="section-intro" style="margin-top:8px;">
-        Clone the repository and verify every row count, SHA-256 hash, zero-PII constraint, and DuckDB query locally in under five seconds.
-      </p>
-      <pre class="code-block" id="duckdb-code">git clone https://github.com/Amarel-Taylor-Scott/teleion-open-engineering-and-safety-datasets.git
-cd teleion-open-engineering-and-safety-datasets
-python3 scripts/verify_datasets.py
-python3 - &lt;&lt;'PY'
-import duckdb
-rows = duckdb.sql("""
-  SELECT split, track_id, COUNT(*)
-  FROM read_parquet('datasets/matrixbench_synthetic_public_v2.parquet')
-  GROUP BY 1, 2 ORDER BY 1, 2
-""").fetchall()
-print(rows)
-PY</pre>
-    </section>
-
-    <section id="receipts" class="panel">
-      <h2>Dated empirical telemetry receipts (7 JSON files)</h2>
-      <p class="section-intro">
-        Every published metric in FieldOps-MatrixBench v2 links to one of these machine-readable receipts, including honest negative controls (our 10-seed tabular control and the 10-seed Google Colab Tesla T4 GPU decoy collapse study).
-      </p>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Receipt file</th>
-              <th class="num">Size</th>
-              <th>Audit status</th>
-            </tr>
-          </thead>
-          <tbody>
-            
-      <tr>
-        <td><a href="https://github.com/Amarel-Taylor-Scott/teleion-open-engineering-and-safety-datasets/blob/main/telemetry/anti_overfitting_audit_v2.json">anti_overfitting_audit_v2.json</a></td>
-        <td class="num">1.5 KB</td>
-        <td><span class="tag tag-pass">SHA-256 Archived</span></td>
-      </tr>
-      <tr>
-        <td><a href="https://github.com/Amarel-Taylor-Scott/teleion-open-engineering-and-safety-datasets/blob/main/telemetry/colab_t4_gpu_pacer_4arm_ablation_20261209.json">colab_t4_gpu_pacer_4arm_ablation_20261209.json</a></td>
-        <td class="num">3.7 KB</td>
-        <td><span class="tag tag-pass">SHA-256 Archived</span></td>
-      </tr>
-      <tr>
-        <td><a href="https://github.com/Amarel-Taylor-Scott/teleion-open-engineering-and-safety-datasets/blob/main/telemetry/er_scale_50k_benchmark_v2.json">er_scale_50k_benchmark_v2.json</a></td>
-        <td class="num">1.7 KB</td>
-        <td><span class="tag tag-pass">SHA-256 Archived</span></td>
-      </tr>
-      <tr>
-        <td><a href="https://github.com/Amarel-Taylor-Scott/teleion-open-engineering-and-safety-datasets/blob/main/telemetry/live_cloud_pacer_moe_ab_v2.json">live_cloud_pacer_moe_ab_v2.json</a></td>
-        <td class="num">73.4 KB</td>
-        <td><span class="tag tag-pass">SHA-256 Archived</span></td>
-      </tr>
-      <tr>
-        <td><a href="https://github.com/Amarel-Taylor-Scott/teleion-open-engineering-and-safety-datasets/blob/main/telemetry/matrix_30task_live_cloud_sweep_20261209.json">matrix_30task_live_cloud_sweep_20261209.json</a></td>
-        <td class="num">70.5 KB</td>
-        <td><span class="tag tag-pass">SHA-256 Archived</span></td>
-      </tr>
-      <tr>
-        <td><a href="https://github.com/Amarel-Taylor-Scott/teleion-open-engineering-and-safety-datasets/blob/main/telemetry/matrix_live_cloud_sweep_20261208.json">matrix_live_cloud_sweep_20261208.json</a></td>
-        <td class="num">31.9 KB</td>
-        <td><span class="tag tag-pass">SHA-256 Archived</span></td>
-      </tr>
-      <tr>
-        <td><a href="https://github.com/Amarel-Taylor-Scott/teleion-open-engineering-and-safety-datasets/blob/main/telemetry/pacer_moe_10seed_pytorch_eval.json">pacer_moe_10seed_pytorch_eval.json</a></td>
-        <td class="num">1.1 KB</td>
-        <td><span class="tag tag-pass">SHA-256 Archived</span></td>
-      </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <div>
-        <strong>Taylor Amarel</strong> · Teleion Labs Incorporated ·
-        <a href="mailto:taylor@teleionlabs.com">taylor@teleionlabs.com</a> ·
-        <a href="mailto:amarel.taylor.s@gmail.com">amarel.taylor.s@gmail.com</a>
-      </div>
-      <div class="footer-links">
-        <a href="https://amarel-taylor-scott.github.io/">PI Portfolio Hub</a>
-        <a href="https://amarel-taylor-scott.github.io/matrixbench-5axis-harbor/">MatrixBench Portal</a>
-        <a href="https://app.teleionlabs.com/matrixbench">Live Explorer</a>
-        <a href="https://www.kaggle.com/datasets/taylorsamarel/fieldops-matrixbench-v2-open-datasets">Kaggle Dataset</a>
-      </div>
-    </div>
-  </footer>
-
-  <script>
-    (function () {
-      var btns = Array.prototype.slice.call(document.querySelectorAll('.filter-btn'));
-      var rows = Array.prototype.slice.call(document.querySelectorAll('tbody tr[data-cat]'));
-      btns.forEach(function (b) {
-        b.addEventListener('click', function () {
-          var f = b.dataset.filter;
-          btns.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-          rows.forEach(function (r) { r.hidden = f !== 'all' && r.dataset.cat !== f; });
-        });
-      });
-      var copyBtn = document.getElementById('copy-duckdb');
-      var codeEl = document.getElementById('duckdb-code');
-      if (copyBtn && codeEl && navigator.clipboard) {
-        copyBtn.addEventListener('click', function () {
-          navigator.clipboard.writeText(codeEl.textContent.trim()).then(function () {
-            copyBtn.textContent = 'Copied';
-            setTimeout(function () { copyBtn.textContent = 'Copy snippet'; }, 1800);
-          });
-        });
-      }
-    })();
-  </script>
-</body>
-</html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Data | Teleion Labs</title>
+    <meta name="description" content="Taylor Amarel’s open research on migrant-worker protection, red teaming and document review. Read the studies, inspect the data and replay the graders."><style>*{box-sizing:border-box}
+:root{--paper:#fbfaf6;--ink:#112f34;--muted:#475f61;--rule:#ced8d1;--green:#006951;--tan:#f0eee4;--rust:#97431d;--white:#fff}
+html{scroll-padding-top:1rem}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 system-ui,sans-serif}
+header,footer,main{width:min(1120px,90%);margin:auto}
+header,footer,.row,.flex{display:flex;align-items:center;justify-content:space-between;gap:1.4rem;flex-wrap:wrap}
+header{padding:1.25rem 0;border-bottom:1px solid var(--rule)}
+footer{padding:2rem 0 3rem;font-size:.88rem;color:var(--muted)}
+nav{display:flex;gap:1.4rem;flex-wrap:wrap;font-size:.93rem}
+.logo{font:700 1.3rem Georgia,serif;letter-spacing:-.03em;color:inherit;text-decoration:none}
+.logo span{color:var(--green);margin-right:.4rem}
+a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:4px;overflow-wrap:anywhere}
+a:hover{color:var(--rust)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #d36a1c;outline-offset:4px}
+h1,h2,h3,p{margin:0 0 1rem}
+h1,h2,h3{font:400 clamp(2.3rem,5vw,4.9rem)/1.045 Georgia,serif;letter-spacing:-.038em;text-wrap:balance}
+h1{max-width:22ch}
+h2{font-size:clamp(2rem,3.8vw,3rem)}
+h3{font-size:1.52rem;line-height:1.23;letter-spacing:-.018em}
+p{max-width:70ch}
+.small,small,.row p{font-size:.92rem;color:var(--muted)}
+.tag,label,.seq{font:600 .75rem/1.4 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.09em;color:var(--green);display:block;margin-bottom:.9rem}
+.seq{color:var(--rust);margin:0}
+section{padding:3rem 0;border-bottom:1px solid var(--rule)}
+.hero{padding:4.4rem 0 3.8rem;display:grid;grid-template-columns:1.12fr .88fr;gap:4rem;align-items:center}
+.hero>div p{font-size:1.15rem;color:var(--muted)}
+.sheet{padding:1.6rem;background:#fff;border:1px solid var(--rule);border-radius:8px;box-shadow:0 8px 36px #1b45530a}
+.sheet p{font-size:1rem;margin:1rem 0 0}
+.line{display:flex;gap:1rem;justify-content:space-between;border-bottom:1px solid var(--rule);padding:.7rem 0;font-size:.93rem}
+.picks{display:grid;grid-template-columns:1fr 1fr;gap:0 2.6rem;margin-top:1.6rem}
+article{padding:1.5rem 0;border-top:1px solid var(--rule);min-width:0}
+.picks article p{color:var(--muted);font-size:1rem}
+article h3 a{color:var(--ink)}
+article .tag{margin-bottom:.6rem}
+.options{display:flex;gap:.55rem;flex-wrap:wrap;margin:1rem 0}
+button,select,input,.btn{border:1px solid #80958b;border-radius:6px;padding:.7rem 1rem;background:var(--white);color:var(--ink);font:inherit;font-size:.93rem;max-width:100%;min-height:44px}
+button,select{cursor:pointer}
+button[aria-pressed=true],.btn{color:#fff;background:var(--green);border-color:var(--green);font-weight:600;text-decoration:none;display:inline-block}
+.btn:hover{color:white;background:#154b45}
+button:hover{border-color:var(--ink)}
+input{width:min(100%,30rem)}
+[hidden]{display:none!important}
+.row{border-top:1px solid var(--rule);padding:1.25rem 0;flex-wrap:nowrap;align-items:flex-start}
+.row div:first-child{flex:1;min-width:0}
+.row h3{font-size:1.32rem;margin:.3rem 0}
+.row a{font-size:.94rem}
+.row p{margin:.55rem 0 0}
+.row .seq{letter-spacing:.03em}
+details{padding:.75rem 0;border-top:1px solid var(--rule)}
+summary{cursor:pointer;font-weight:600;padding:.35rem 0}
+details p{margin:.6rem 0}
+code,pre{font: .9rem/1.55 ui-monospace,monospace;overflow-wrap:anywhere;white-space:pre-wrap}
+pre{background:var(--tan);padding:1rem}
+.graph{width:100%;height:auto;display:block;margin:1.5rem auto}
+.skip{position:absolute;left:-10000px}
+.skip:focus{top:1rem;left:1rem;padding:.5rem;background:#fff}
+.bar{height:9px;background:var(--tan);margin:.35rem 0 .9rem}
+.bar div{height:100%;background:#0072b2}
+.bar.alt div{background:#b95316}
+hr{border:0;border-top:1px solid var(--rule);margin:1.4rem 0}
+@media(max-width:780px){header,nav{gap:.85rem}nav{font-size:.86rem}.hero,.picks{grid-template-columns:100%;gap:1rem}.hero,section{padding:2.4rem 0}.sheet{padding:1.1rem}.row{display:block}.row div+div{margin-top:.75rem}.line{gap:.65rem}.graph{display:none}.tag{font-size:.72rem}.options{gap:.4rem}button{padding:.57rem .7rem}article{padding:1rem 0}body{font-size:16px}}
+@media(prefers-reduced-motion:no-preference){button,a{transition:color .12s,background .12s}}
+</style></head>
+    <body><a class="skip" href="#main">Skip to content</a><header><a class="logo" href="https://benchmarks.teleionlabs.com/"><span>◩</span>Teleion Labs</a>
+    <nav aria-label="Primary"><a href="https://benchmarks.teleionlabs.com/papers/">Research</a><a href="https://github.com/Amarel-Taylor-Scott/matrixbench-5axis-harbor">FieldOps</a><a href="https://github.com/TaylorAmarelTech/duecare">DueCare</a><a href="https://benchmarks.teleionlabs.com/datasets/">Data</a><a href="https://github.com/Amarel-Taylor-Scott">GitHub</a></nav></header>
+    <main id="main"><section class="hero"><div><span class="tag">Public development data</span><h1>What is in the files?</h1><p>These files include synthetic records, public text and answer keys for testing graders. Keep decision labels, derived measurements and stored faults out of the input you send to a model.</p><a class="btn" href="https://www.kaggle.com/datasets/taylorsamarel/fieldops-matrixbench-v2-open-datasets">Open on Kaggle</a></div><aside class="sheet"><span class="tag">Parquet collection</span><h3>101,896 rows in 12 files</h3><p>These are rows across several datasets. Related rows need to stay together when designing an evaluation.</p><a href="https://github.com/Amarel-Taylor-Scott/teleion-open-engineering-and-safety-datasets/blob/main/datasets/manifest.json">File manifest</a></aside></section><section id="catalog"><h2>File index</h2><div class="line"><a href="https://github.com/Amarel-Taylor-Scott/teleion-open-engineering-and-safety-datasets/blob/main/datasets/matrixbench_synthetic_public_v2.parquet">matrixbench_synthetic_public_v2.parquet</a><b>8,000</b></div><div class="line"><a href="https://github.com/Amarel-Taylor-Scott/teleion-open-engineering-and-safety-datasets/blob/main/datasets/matrixbench_perturbation_twins_v2.parquet">matrixbench_perturbation_twins_v2.parquet</a><b>160</b></div><div class="line"><a href="https://github.com/Amarel-Taylor-Scott/teleion-open-engineering-and-safety-datasets/blob/main/datasets/matrixbench_er_scale_50k_v2.parquet">matrixbench_er_scale_50k_v2.parquet</a><b>50,000</b></div><div class="line"><a href="https://github.com/Amarel-Taylor-Scott/teleion-open-engineering-and-safety-datasets/blob/main/datasets/mined_public_dot_epa_clauses.parquet">mined_public_dot_epa_clauses.parquet</a><b>3,036</b></div><div class="line"><a href="https://github.com/Amarel-Taylor-Scott/teleion-open-engineering-and-safety-datasets/blob/main/datasets/multimodal_cad_dxf_svg_2000.parquet">multimodal_cad_dxf_svg_2000.parquet</a><b>2,000</b></div><div class="line"><a href="https://github.com/Amarel-Taylor-Scott/teleion-open-engineering-and-safety-datasets/blob/main/datasets/cognitive_procedures_supervisors_12000.parquet">cognitive_procedures_supervisors_12000.parquet</a><b>12,000</b></div><div class="line"><a href="https://github.com/Amarel-Taylor-Scott/teleion-open-engineering-and-safety-datasets/blob/main/datasets/engineering_details_6000.parquet">engineering_details_6000.parquet</a><b>6,000</b></div><div class="line"><a href="https://github.com/Amarel-Taylor-Scott/teleion-open-engineering-and-safety-datasets/blob/main/datasets/engineering_materials_6000.parquet">engineering_materials_6000.parquet</a><b>6,000</b></div><div class="line"><a href="https://github.com/Amarel-Taylor-Scott/teleion-open-engineering-and-safety-datasets/blob/main/datasets/engineering_tests_6000.parquet">engineering_tests_6000.parquet</a><b>6,000</b></div><div class="line"><a href="https://github.com/Amarel-Taylor-Scott/teleion-open-engineering-and-safety-datasets/blob/main/datasets/engineering_cross_linked_7000.parquet">engineering_cross_linked_7000.parquet</a><b>7,000</b></div><div class="line"><a href="https://github.com/Amarel-Taylor-Scott/teleion-open-engineering-and-safety-datasets/blob/main/datasets/multi_role_field_scenarios_1200.parquet">multi_role_field_scenarios_1200.parquet</a><b>1,200</b></div><div class="line"><a href="https://github.com/Amarel-Taylor-Scott/teleion-open-engineering-and-safety-datasets/blob/main/datasets/unseen_5vertical_500_packets.parquet">unseen_5vertical_500_packets.parquet</a><b>500</b></div></section><section id="quickstart"><h2>Before using the data</h2><p>The historical drawing collection includes visible status cues. Treat the public everyday questions as exposed examples. A new evaluation needs fresh records.</p><a href="https://benchmarks.teleionlabs.com/papers/Cross_Modal_CAD_Specification_and_Regulatory_Verification_2026.pdf">Drawing audit</a> &nbsp; · &nbsp; <a href="https://benchmarks.teleionlabs.com/papers/Byzantine_Supervisor_Quorums_and_Nonlinear_Shortcut_Probes_2026.pdf">Probe study</a> &nbsp; · &nbsp; <a href="https://github.com/Amarel-Taylor-Scott/teleion-open-engineering-and-safety-datasets">Verification script</a></section></main><footer><span>Taylor Amarel &nbsp; / &nbsp; Teleion Labs Incorporated</span><a href="https://www.kaggle.com/taylorsamarel">Kaggle profile</a><a href="https://benchmarks.teleionlabs.com/papers/#library">All research</a><a href="https://benchmarks.teleionlabs.com/audit-shield/">Audit Shield</a></footer>
+    <script></script></body></html>
