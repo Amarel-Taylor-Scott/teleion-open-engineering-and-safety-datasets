@@ -1,5 +1,5 @@
 {
-  "total_parquet_rows": 101896,
+  "total_parquet_rows": 202658,
   "datasets": [
     {
       "file": "matrixbench_synthetic_public_v2.parquet",
@@ -96,6 +96,62 @@
       "size_kb": 19.8,
       "sha256_16": "75385295110a12d5",
       "description": "Unseen five-industry engineering evaluation packets for zero-shot generalization testing"
+    },
+    {
+      "file": "elements_periodic_table.parquet",
+      "rows": 119,
+      "columns": 11,
+      "size_kb": 18.3,
+      "sha256_16": "f8a2cdeebcb961a7",
+      "description": "Periodic table chemical, physical, electronic, and crystallographic properties (119 elements)"
+    },
+    {
+      "file": "inorganic_crystals_and_potentials.parquet",
+      "rows": 200,
+      "columns": 6,
+      "size_kb": 12.0,
+      "sha256_16": "b9b259ea9317229c",
+      "description": "Inorganic crystal structures, lattice systems, formation energies, and interatomic potentials"
+    },
+    {
+      "file": "janaf_thermophysical_gas_species.parquet",
+      "rows": 889,
+      "columns": 3,
+      "size_kb": 7.3,
+      "sha256_16": "9ba111dc044b06f5",
+      "description": "NIST-JANAF thermophysical gas & condensed-phase enthalpy, entropy, and heat-capacity records"
+    },
+    {
+      "file": "pubchem_industrial_molecules.parquet",
+      "rows": 255,
+      "columns": 10,
+      "size_kb": 17.3,
+      "sha256_16": "69be09186044161f",
+      "description": "PubChem industrial & electronic precursor molecules with formulas, molecular weights, and structure keys"
+    },
+    {
+      "file": "moleculenet_real_molecules.parquet",
+      "rows": 15851,
+      "columns": 6,
+      "size_kb": 284.3,
+      "sha256_16": "eba10a096d241d14",
+      "description": "Open MoleculeNet benchmark molecular structures and physical-chemistry property targets"
+    },
+    {
+      "file": "industrial_chemical_compounds_db.parquet",
+      "rows": 83432,
+      "columns": 7,
+      "size_kb": 991.4,
+      "sha256_16": "ffc55f54fb7bb26f",
+      "description": "Large-scale industrial chemical compounds, physical constants, and process reference properties"
+    },
+    {
+      "file": "physical_ai_semiconductor_substrates_and_supply_chain_tiers.parquet",
+      "rows": 16,
+      "columns": 10,
+      "size_kb": 5.4,
+      "sha256_16": "251423805c3deb72",
+      "description": "Semiconductor thermal packaging substrates (4H-SiC, AlSiC, AlN, Diamond-Cu, Cu, ABF) and 10 Physical-AI manufacturing supply-chain bottleneck tiers"
     }
   ],
   "question_packs": [

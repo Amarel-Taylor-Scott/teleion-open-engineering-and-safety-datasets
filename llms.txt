@@ -1,0 +1,8 @@
+# teleion-open-engineering-and-safety-datasets
+
+> 19 SHA-256-verified Parquet tables (202,658 zero-PII rows) covering engineering specifications, chemical elements, inorganic crystals, JANAF thermophysical species, industrial molecules, semiconductor thermal packaging substrates (4H-SiC, AlSiC, AlN), and Physical-AI manufacturing supply-chain bottleneck tiers.
+
+- Manifest: `datasets/manifest.json`
+- Verifier: `scripts/verify_datasets.py`
+- Interactive Supply-Chain & Materials Lab: https://amarel-taylor-scott.github.io/playgrounds/physical-ai-supply-chain-and-materials-lab/
+- Live Multi-Silo Org Brain (70% Default Usable Confidence): https://teleionlabs.com/examples/github-org-brain
