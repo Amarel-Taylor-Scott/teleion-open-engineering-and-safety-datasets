@@ -4,6 +4,8 @@ The 19 Parquet files contain **202,658 verified zero-PII rows** spanning enginee
 
 [Interactive Physical-AI Supply-Chain & Materials Lab](https://amarel-taylor-scott.github.io/playgrounds/physical-ai-supply-chain-and-materials-lab/) · [Multi-Silo Analog 0-100 Org Brain](https://teleionlabs.com/examples/github-org-brain) · [Browse on Kaggle](https://www.kaggle.com/datasets/taylorsamarel/fieldops-matrixbench-v2-open-datasets) · [Manifest](datasets/manifest.json)
 
+Some files hold data from outside sources, each under its own terms: see [DATA_SOURCES.md](DATA_SOURCES.md).
+
 ## Read before evaluating
 
 The synthetic evaluation files include answer keys. The original SVG status banner and color can reveal the answer, and stored rotation error is a derived field; exclude all three when testing geometry. Keep public development records and close variants out of private evaluation sets.
