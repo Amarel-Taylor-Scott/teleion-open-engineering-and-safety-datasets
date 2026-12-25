@@ -1,5 +1,5 @@
 {
-  "total_parquet_rows": 202658,
+  "total_parquet_rows": 201769,
   "datasets": [
     {
       "file": "matrixbench_synthetic_public_v2.parquet",
@@ -112,14 +112,6 @@
       "size_kb": 12.0,
       "sha256_16": "b9b259ea9317229c",
       "description": "Inorganic crystal structures, lattice systems, formation energies, and interatomic potentials"
-    },
-    {
-      "file": "janaf_thermophysical_gas_species.parquet",
-      "rows": 889,
-      "columns": 3,
-      "size_kb": 7.3,
-      "sha256_16": "9ba111dc044b06f5",
-      "description": "NIST-JANAF thermophysical gas & condensed-phase enthalpy, entropy, and heat-capacity records"
     },
     {
       "file": "pubchem_industrial_molecules.parquet",

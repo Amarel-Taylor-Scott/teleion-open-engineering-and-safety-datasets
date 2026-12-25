@@ -4,12 +4,6 @@ The MIT licence in this repository covers our own code and our own tables only.
 
 It does not grant rights in the material below. Each source keeps its own terms. Check them before reuse. This file states facts and sources. It is not legal advice. The terms were read on 2026-12-24.
 
-## datasets/janaf_thermophysical_gas_species.parquet (889 rows)
-
-Source: NIST-JANAF Thermochemical Tables, NIST Standard Reference Database 13, https://janaf.nist.gov/
-
-The source states (https://janaf.nist.gov/janbanr.html): "Copyright 1986 by the U.S. Department of Commerce on behalf of the United States. All rights reserved."
-
 ## datasets/mined_public_dot_epa_clauses.parquet (3,036 rows)
 
 Source: text copied from public transport agency and EPA documents, listed below. Rights stay with the publishing agency. State agency documents are not automatically in the public domain. We have not collected each state or federal agency's own terms. Check the document and the agency before reuse.
