@@ -1,5 +1,5 @@
 {
-  "total_parquet_rows": 201769,
+  "total_parquet_rows": 122478,
   "datasets": [
     {
       "file": "matrixbench_synthetic_public_v2.parquet",
@@ -131,11 +131,11 @@
     },
     {
       "file": "industrial_chemical_compounds_db.parquet",
-      "rows": 83432,
+      "rows": 4141,
       "columns": 7,
-      "size_kb": 991.4,
-      "sha256_16": "ffc55f54fb7bb26f",
-      "description": "Large-scale industrial chemical compounds, physical constants, and process reference properties"
+      "size_kb": 344.0,
+      "sha256_16": "d808dc06f2e5d2d5",
+      "description": "Chemical compound identifiers: formula, molecular weight, structure strings and names"
     },
     {
       "file": "physical_ai_semiconductor_substrates_and_supply_chain_tiers.parquet",

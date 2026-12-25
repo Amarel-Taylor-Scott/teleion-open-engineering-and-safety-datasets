@@ -1,3 +1,4 @@
+{"from": "github:Amarel-Taylor-Scott/teleion-open-engineering-and-safety-datasets", "to": "github:calebbell/chemicals", "kind": "related_to", "strength": 70, "how": "a link on the front page"}
 {"from": "github:Amarel-Taylor-Scott/teleion-open-engineering-and-safety-datasets/README.md#read-before-evaluating", "to": "github:Amarel-Taylor-Scott/teleion-open-engineering-and-safety-datasets", "kind": "belongs_to", "strength": 100, "how": "its place in the repository"}
 {"from": "github:Amarel-Taylor-Scott/teleion-open-engineering-and-safety-datasets/SKILL.md", "to": "github:Amarel-Taylor-Scott/teleion-open-engineering-and-safety-datasets", "kind": "belongs_to", "strength": 100, "how": "its place in the repository"}
 {"from": "github:Amarel-Taylor-Scott/teleion-open-engineering-and-safety-datasets/datasets", "to": "github:Amarel-Taylor-Scott/teleion-open-engineering-and-safety-datasets", "kind": "belongs_to", "strength": 100, "how": "its place in the repository"}

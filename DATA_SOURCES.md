@@ -75,6 +75,10 @@ Materials Project, https://materialsproject.org/ . Its terms are at https://mate
 
 MatPES, https://matpes.ai . The dataset page https://huggingface.co/datasets/materialyze/matpes marks it BSD-3-Clause.
 
-## datasets/industrial_chemical_compounds_db.parquet (83,432 rows)
+## datasets/industrial_chemical_compounds_db.parquet (4,141 rows)
 
-The column source_table names three source tables: chemicals_common_chemistry (79,291 rows), chemicals_user_db (2,326) and chemicals_pubchem_small (1,815). We have not yet traced where these tables came from or what their terms are. Do not assume the MIT licence covers this file.
+The column source_table names two source tables: chemicals_user_db (2,326 rows) and chemicals_pubchem_small (1,815 rows). They carry the names of two data files of the open Python library `chemicals`, https://github.com/CalebBell/chemicals (MIT licence): `chemical identifiers example user db.tsv` and `chemical identifiers pubchem small.tsv`. We have not traced where the library got these values or what terms apply to them. Do not assume the MIT licence covers this file.
+
+Read two column names with care. The column `name` holds the CAS number. The column `cas_or_pubchem` holds the PubChem number (25 rows of chemicals_user_db have -1 there). The chemical name is the last part of `smiles_or_props`.
+
+Taken out on 2026-12-25: the 79,291 rows of the table chemicals_common_chemistry. We had never checked the terms of their source, and the rows stood under wrong column names (68,872 had an empty formula and 61,698 had a bare number where the name should be). The table carries the name of the library's file `Misc/common_chemistry_data.tsv`, which holds values from CAS Common Chemistry. CAS states at https://commonchemistry.cas.org/ (read on 2026-12-25): "CAS Common Chemistry is provided under the Creative Commons CC BY-NC 4.0 license. By using CAS Common Chemistry, you agree to the terms and conditions of this license." The rows remain in the older commits of this repository.

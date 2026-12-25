@@ -12,7 +12,7 @@ metadata:
 
 # Teleion Open Engineering, Materials Science & Supply-Chain Datasets
 
-Columnar Parquet corpus (`201,769` verified zero-PII rows across `18` tables) covering engineering details/materials/tests, periodic elements, inorganic crystals, MoleculeNet & PubChem industrial molecules, semiconductor thermal substrates (`4H-SiC`, `AlSiC`, `AlN`), and 10-tier Physical-AI manufacturing supply-chain bottlenecks.
+Columnar Parquet corpus (`122,478` verified zero-PII rows across `18` tables) covering engineering details/materials/tests, periodic elements, inorganic crystals, MoleculeNet & PubChem industrial molecules, semiconductor thermal substrates (`4H-SiC`, `AlSiC`, `AlN`), and 10-tier Physical-AI manufacturing supply-chain bottlenecks.
 
 ## When to Use
 
